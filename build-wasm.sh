@@ -14,3 +14,6 @@ BIN_DIR="$(swift build "${BUILD_ARGS[@]}" --show-bin-path)"
 cp "$BIN_DIR/PlantCareCoreWasm.wasm" ./svelte-app/public/
 
 echo "✅ Built and copied PlantCareCoreWasm.wasm for Root Ritual"
+
+# Make sure the WASM file has proper permissions
+chmod 644 ./svelte-app/public/PlantCareCoreWasm.wasm
