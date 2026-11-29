@@ -1,0 +1,4 @@
+module PlantCareCore {
+header "PlantCareCore-Swift.h"
+export *
+}

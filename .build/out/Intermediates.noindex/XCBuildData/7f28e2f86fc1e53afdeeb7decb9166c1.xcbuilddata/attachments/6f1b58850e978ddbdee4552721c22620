@@ -1,0 +1,51 @@
+{
+  "" : {
+    "const-values" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-primary.swiftconstvalues",
+    "dependencies" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-primary.d",
+    "diagnostics" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-primary.dia",
+    "emit-module-dependencies" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-primary-emit-module.dia",
+    "pch" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-primary.swiftdeps"
+  },
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCore/CareEvent.swift" : {
+    "index-unit-output-path" : "/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/CareEvent.o",
+    "llvm-bc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/CareEvent.bc",
+    "object" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/CareEvent.o"
+  },
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCore/CareRequirements.swift" : {
+    "index-unit-output-path" : "/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/CareRequirements.o",
+    "llvm-bc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/CareRequirements.bc",
+    "object" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/CareRequirements.o"
+  },
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCore/Persistence.swift" : {
+    "index-unit-output-path" : "/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/Persistence.o",
+    "llvm-bc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/Persistence.bc",
+    "object" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/Persistence.o"
+  },
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCore/PlantLearning.swift" : {
+    "index-unit-output-path" : "/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantLearning.o",
+    "llvm-bc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantLearning.bc",
+    "object" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantLearning.o"
+  },
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCore/PlantManager.swift" : {
+    "index-unit-output-path" : "/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantManager.o",
+    "llvm-bc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantManager.bc",
+    "object" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantManager.o"
+  },
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCore/PlantSpecies.swift" : {
+    "index-unit-output-path" : "/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantSpecies.o",
+    "llvm-bc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantSpecies.bc",
+    "object" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantSpecies.o"
+  },
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCore/SoilMoisture.swift" : {
+    "index-unit-output-path" : "/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/SoilMoisture.o",
+    "llvm-bc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/SoilMoisture.bc",
+    "object" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/SoilMoisture.o"
+  },
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCore/WateringAlgorithm.swift" : {
+    "index-unit-output-path" : "/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/WateringAlgorithm.o",
+    "llvm-bc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/WateringAlgorithm.bc",
+    "object" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/WateringAlgorithm.o"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCore/CareEvent.swift" : {
+    "const-values" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-primary.swiftconstvalues",
+    "dependencies" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-primary.d",
+    "diagnostics" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-primary.dia",
+    "objc-header" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/PlantCareCore-Swift.h",
+    "swiftdoc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/Modules/PlantCareCore.swiftdoc",
+    "swiftmodule" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/Modules/PlantCareCore.swiftmodule",
+    "swiftsourceinfo" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCore-t.build/Objects-normal/wasm32/Modules/PlantCareCore.swiftsourceinfo"
+  }
+}

@@ -1,0 +1,4 @@
+Target dependency graph (2 targets)
+Target 'PlantCareCoreWasm-product' in project 'PlantCareCore'
+➜ Explicit dependency on target 'PlantCareCore' in project 'PlantCareCore'
+Target 'PlantCareCore' in project 'PlantCareCore' (no dependencies)

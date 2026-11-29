@@ -1,0 +1,130 @@
+<script>
+  import { onMount } from 'svelte';
+  import { loadRecommendations } from './plant-care-wasm.js';
+  import snakePlantPhoto from './root-ritual-snake-plant.jpg';
+  import './root-ritual.css';
+
+  const moistureLabels = {
+    'bone-dry': 'Bone-dry',
+    'very-dry': 'Very dry',
+    'slightly-dry': 'Slightly dry',
+    moderate: 'Moderately moist',
+    'slightly-wet': 'Slightly wet',
+    wet: 'Wet',
+    saturated: 'Saturated',
+  };
+  const readings = Object.values(moistureLabels);
+
+  let recommend;
+  let status = 'Loading the plant-care engine…';
+  let result;
+  let species = 'snake-plant';
+  let moisture = 3;
+
+  $: reading = readings[moisture];
+  $: currentLabel = result && moistureLabels[result.currentMoisture];
+  $: targetLabel = result && moistureLabels[result.targetMoisture];
+  $: message = result && describeRecommendation(result);
+
+  function describeRecommendation(recommendation) {
+    if (recommendation.needsWaterNow) return 'The soil is below this plant’s moisture target.';
+    if (recommendation.currentMoisture === recommendation.targetMoisture) {
+      return 'The soil is at this plant’s moisture target.';
+    }
+    return 'The soil is above this plant’s moisture target.';
+  }
+
+  onMount(async () => {
+    try {
+      recommend = await loadRecommendations(`${import.meta.env.BASE_URL}PlantCareCoreWasm.wasm`);
+      getRecommendation();
+    } catch (error) {
+      status = `Could not load the plant-care engine. ${error.message}`;
+    }
+  });
+
+  function getRecommendation() {
+    try {
+      result = recommend(species, moisture);
+      status = '';
+    } catch (error) {
+      status = error.message;
+    }
+  }
+</script>
+
+<header class="shell masthead">
+  <div class="brand"><span class="mark" aria-hidden="true">✦</span>Root Ritual</div>
+  <span class="kicker">Plant care</span>
+</header>
+
+<main class="shell layout">
+  <div>
+    <section class="intro">
+      <p class="kicker">Soil moisture check</p>
+      <h1>The watering ritual.</h1>
+      <p class="deck">Choose your plant and set the moisture level you feel in the soil.</p>
+    </section>
+
+    <form class="controls" on:submit|preventDefault={getRecommendation}>
+      <label class="field" for="plant">
+        <span>Plant species</span>
+        <span class="select-wrap">
+          <select id="plant" name="plant" bind:value={species}>
+            <option value="snake-plant">Snake plant</option>
+            <option value="pothos">Pothos</option>
+            <option value="ficus">Fiddle-leaf fig</option>
+            <option value="fern">Boston fern</option>
+          </select>
+        </span>
+      </label>
+
+      <div class="moisture">
+        <div class="label-row">
+          <label for="moisture">Current soil moisture</label>
+          <output class="reading" for="moisture">{moisture} · {reading}</output>
+        </div>
+        <input
+          id="moisture"
+          name="moisture"
+          type="range"
+          min="0"
+          max="6"
+          bind:value={moisture}
+          aria-valuetext={reading}
+          style="--position: {moisture / 6 * 100}%"
+        />
+        <div class="scale"><span>Bone-dry</span><span>Saturated</span></div>
+      </div>
+
+      <button class="action" type="submit" disabled={!recommend}>Get recommendation</button>
+      <p class="status" role="status">{status}</p>
+    </form>
+  </div>
+
+  <section class="result" aria-labelledby="result-label">
+    <div class="dial">
+      <span class="star" aria-hidden="true">✧</span>
+      <figure class="photo">
+        <img src={snakePlantPhoto} alt="Snake plant in a terracotta pot" />
+      </figure>
+      <span class="star" aria-hidden="true">✦</span>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="kicker" id="result-label">Watering recommendation</p>
+      {#if result}
+        <h2 id="decision">{result.needsWaterNow ? 'Water this plant.' : 'Hold off on watering.'}</h2>
+        <p class="message">{message}</p>
+        <dl class="readout">
+          <div><dt>Soil reading</dt><dd>{currentLabel}</dd></div>
+          <div><dt>Plant target</dt><dd>{targetLabel}</dd></div>
+          <div><dt>Confidence</dt><dd>{Math.round(result.confidence * 100)}%</dd></div>
+        </dl>
+        <p class="confidence-note">Based on this reading. No watering history recorded.</p>
+      {:else}
+        <h2>Check your soil.</h2>
+        <p class="message">Your watering recommendation will appear here.</p>
+      {/if}
+    </div>
+  </section>
+</main>

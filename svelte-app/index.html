@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plant Care – Interactive WASM Demo</title>
+  <style>
+    body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 2rem; }
+    label, select, input { margin-right: 1rem; }
+    #output { white-space: pre-wrap; background:#f0f0f0; padding:1rem; border-radius:4px; margin-top:1rem; }
+    #history { margin-top:1rem; }
+  </style>
+</head>
+<body>
+<h1>Plant Care – Interactive WASM Demo</h1>
+
+<label for="species">Species:</label>
+<select id="species">
+    <option value="snake-plant">Snake Plant</option>
+    <option value="pothos">Pothos</option>
+    <option value="ficus">Fiddle‑leaf Fig</option>
+    <option value="fern">Boston Fern</option>
+</select>
+
+<label for="moisture">Current moisture (0‑6):</label>
+<input type="range" id="moisture" min="0" max="6" value="3" step="1"
+       oninput="document.getElementById('moistVal').textContent=this.value;">
+<span id="moistVal">3</span>
+
+<button id="runBtn" disabled>Get Recommendation</button>
+<div id="status">Loading WASM module…</div>
+<pre id="output"></pre>
+<h2>History</h2>
+<button id="clearHistoryBtn">Clear History</button>
+<ul id="history"></ul>
+
+<!-- Load the WASI polyfill from a CDN (correct paths) -->
+<script type="module">
+  // ---- WASI import -------------------------------------------------
+  import { init, WASI } from "https://cdn.jsdelivr.net/npm/@wasmer/wasi@3.0.1/dist/esm/index.js";
+  import { WasmFs } from "https://cdn.jsdelivr.net/npm/@wasmer/wasmfs@2.0.0/dist/esm/index.js";
+
+  // ---- Simple storage abstraction (default = localStorage) -----------
+  const storage = {
+    async getAll() {
+      const data = localStorage.getItem('plant_care_history');
+      return data ? JSON.parse(data) : [];
+    },
+    async add(entry) {
+      const all = await this.getAll();
+      all.push(entry);
+      localStorage.setItem('plant_care_history', JSON.stringify(all));
+    },
+    async clear() { localStorage.removeItem('plant_care_history'); }
+  };
+
+  function renderHistory() {
+    storage.getAll().then(list => {
+      const ul = document.getElementById('history');
+      ul.innerHTML = '';
+      list.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.timestamp}: ${item.species} (moisture ${item.moisture}) → ${JSON.stringify(item.rec)}`;
+        ul.appendChild(li);
+      });
+    });
+  }
+
+  const wasmFs = new WasmFs();
+  const wasi   = new WASI({
+    args: [],
+    env : {},
+    bindings: { ...WASI.defaultBindings, fs: wasmFs.fs },
+  });
+
+  let instance;
+  (async () => {
+    await init(); // load wasm‑bindgen runtime needed by WASI
+    const resp = await fetch('PlantCareCoreWasm.wasm');
+    const bytes = await resp.arrayBuffer();
+    const {instance: i} = await WebAssembly.instantiate(bytes, wasi.getImports());
+    wasi.setMemory(i.exports.memory);
+    instance = i;
+    document.getElementById('status').textContent = 'WASM module loaded.';
+    document.getElementById('runBtn').disabled   = false;
+  })();
+
+  function cStringToPtr(str) {
+    const encoder = new TextEncoder();
+    const bytes = encoder.encode(str + '\0');
+    const ptr = instance.exports.malloc(bytes.length);
+    new Uint8Array(instance.exports.memory.buffer, ptr, bytes.length).set(bytes);
+    return ptr;
+  }
+
+  function readCString(ptr) {
+    const mem = new Uint8Array(instance.exports.memory.buffer);
+    let end = ptr;
+    while (mem[end] !== 0) ++end;
+    return new TextDecoder().decode(mem.subarray(ptr, end));
+  }
+
+  document.getElementById('runBtn').addEventListener('click', async () => {
+    if (!instance) { console.error('WASM not loaded yet'); return; }
+    const species = document.getElementById('species').value;
+    const moistureIdx = Number(document.getElementById('moisture').value);
+
+    const sptr = cStringToPtr(species);
+    const jsonPtr = instance.exports.recommendationJSON(sptr, moistureIdx);
+    const jsonStr = readCString(jsonPtr);
+    const rec = JSON.parse(jsonStr);
+    instance.exports.free(sptr);
+    document.getElementById('output').textContent = JSON.stringify(rec, null, 2);
+
+    // ---- persist the recommendation (agnostic storage) ----
+    await storage.add({
+      timestamp: new Date().toISOString(),
+      species,
+      moisture: moistureIdx,
+      rec,
+    });
+    renderHistory();
+  });
+
+  document.getElementById('clearHistoryBtn').addEventListener('click', async () => {
+    await storage.clear();
+    renderHistory();
+  });
+
+  // initial load of any saved history
+  renderHistory();
+</script>
+</body>
+</html>

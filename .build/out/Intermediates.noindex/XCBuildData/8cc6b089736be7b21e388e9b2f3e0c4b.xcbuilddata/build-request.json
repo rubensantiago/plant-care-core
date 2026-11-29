@@ -1,0 +1,156 @@
+{
+  "buildCommand" : {
+    "command" : "build",
+    "skipDependencies" : false,
+    "style" : "buildOnly"
+  },
+  "configuredTargets" : [
+    {
+      "guid" : "PACKAGE-PRODUCT:plant-care-core_PlantCareCoreWasm.PlantCareCoreWasm",
+      "parameters" : {
+        "action" : "build",
+        "activeRunDestination" : {
+          "buildTarget" : {
+            "_internalBuildTarget" : {
+              "buildTarget" : "inMemorySwiftSDK",
+              "swiftSDK" : {
+                "manifestPath" : "/Users/ruben/Library/org.swift.swiftpm/swift-sdks/swift-6.4.3-RELEASE_wasm.artifactbundle/swift-6.4.3-RELEASE_wasm/wasm32-unknown-wasip1/swift-sdk.json",
+                "targetTriples" : {
+                  "wasm32-unknown-wasip1" : {
+                    "sdkRootPath" : "/Users/ruben/Library/org.swift.swiftpm/swift-sdks/swift-6.4.3-RELEASE_wasm.artifactbundle/swift-6.4.3-RELEASE_wasm/wasm32-unknown-wasip1/WASI.sdk",
+                    "swiftResourcesPath" : "/Users/ruben/Library/org.swift.swiftpm/swift-sdks/swift-6.4.3-RELEASE_wasm.artifactbundle/swift-6.4.3-RELEASE_wasm/wasm32-unknown-wasip1/swift.xctoolchain/usr/lib/swift_static",
+                    "swiftStaticResourcesPath" : "/Users/ruben/Library/org.swift.swiftpm/swift-sdks/swift-6.4.3-RELEASE_wasm.artifactbundle/swift-6.4.3-RELEASE_wasm/wasm32-unknown-wasip1/swift.xctoolchain/usr/lib/swift_static",
+                    "toolsetPaths" : [
+                      "/Users/ruben/Library/org.swift.swiftpm/swift-sdks/swift-6.4.3-RELEASE_wasm.artifactbundle/swift-6.4.3-RELEASE_wasm/wasm32-unknown-wasip1/toolset.json"
+                    ]
+                  }
+                }
+              },
+              "triple" : "wasm32-unknown-wasip1"
+            }
+          },
+          "disableOnlyActiveArch" : false,
+          "hostTargetedPlatform" : null,
+          "supportedArchitectures" : [
+
+          ],
+          "targetArchitecture" : "wasm32"
+        },
+        "arenaInfo" : {
+          "buildIntermediatesPath" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex",
+          "buildProductsPath" : "/Users/ruben/Documents/plant-care-core/.build/out/Products",
+          "derivedDataPath" : "/Users/ruben/Documents/plant-care-core/.build/out",
+          "indexDataStoreFolderPath" : "/Users/ruben/Documents/plant-care-core/.build/out",
+          "indexEnableDataStore" : false,
+          "indexPCHPath" : "/Users/ruben/Documents/plant-care-core/.build/out",
+          "pchPath" : "/Users/ruben/Documents/plant-care-core/.build/out/PCH"
+        },
+        "configurationName" : "Release",
+        "overrides" : {
+          "synthesized" : {
+            "table" : {
+              "ADD_TOOLCHAIN_CONCURRENCY_BACK_DEPLOY_RPATH" : "YES",
+              "ADD_TOOLCHAIN_SPAN_BACK_DEPLOY_RPATH" : "YES",
+              "CLANG_COVERAGE_MAPPING" : "NO",
+              "COLOR_DIAGNOSTICS" : "YES",
+              "DEAD_CODE_STRIPPING" : "YES",
+              "LM_SKIP_METADATA_EXTRACTION" : "YES",
+              "ONLY_ACTIVE_ARCH" : "YES",
+              "OTHER_CFLAGS" : "$(inherited)",
+              "OTHER_CFLAGS[__destination_platform=YES]" : "$(inherited)",
+              "OTHER_CPLUSPLUSFLAGS" : "$(inherited)",
+              "OTHER_CPLUSPLUSFLAGS[__destination_platform=YES]" : "$(inherited)",
+              "OTHER_LDFLAGS" : "$(inherited) $(OTHER_LDFLAGS_SWIFTC_LINKER_DRIVER_$(LINKER_DRIVER))",
+              "OTHER_LDFLAGS[__destination_platform=YES]" : "$(inherited)",
+              "OTHER_LDFLAGS_SWIFTC_LINKER_DRIVER_swiftc" : "$(inherited)",
+              "OTHER_LDFLAGS_SWIFTC_LINKER_DRIVER_swiftc[__destination_platform=YES]" : "$(inherited)",
+              "OTHER_SWIFT_FLAGS" : "$(inherited)",
+              "OTHER_SWIFT_FLAGS[__destination_platform=YES]" : "$(inherited)",
+              "STRIP_INSTALLED_PRODUCT" : "NO",
+              "SWIFT_FORCE_STATIC_LINK_STDLIB" : "NO",
+              "TOOLCHAINS" : "org.swift.643202611191a $(inherited)"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "continueBuildingAfterErrors" : false,
+  "dependencyScope" : "workspace",
+  "enableIndexBuildArena" : false,
+  "hideShellScriptEnvironment" : true,
+  "parameters" : {
+    "action" : "build",
+    "activeRunDestination" : {
+      "buildTarget" : {
+        "_internalBuildTarget" : {
+          "buildTarget" : "inMemorySwiftSDK",
+          "swiftSDK" : {
+            "manifestPath" : "/Users/ruben/Library/org.swift.swiftpm/swift-sdks/swift-6.4.3-RELEASE_wasm.artifactbundle/swift-6.4.3-RELEASE_wasm/wasm32-unknown-wasip1/swift-sdk.json",
+            "targetTriples" : {
+              "wasm32-unknown-wasip1" : {
+                "sdkRootPath" : "/Users/ruben/Library/org.swift.swiftpm/swift-sdks/swift-6.4.3-RELEASE_wasm.artifactbundle/swift-6.4.3-RELEASE_wasm/wasm32-unknown-wasip1/WASI.sdk",
+                "swiftResourcesPath" : "/Users/ruben/Library/org.swift.swiftpm/swift-sdks/swift-6.4.3-RELEASE_wasm.artifactbundle/swift-6.4.3-RELEASE_wasm/wasm32-unknown-wasip1/swift.xctoolchain/usr/lib/swift_static",
+                "swiftStaticResourcesPath" : "/Users/ruben/Library/org.swift.swiftpm/swift-sdks/swift-6.4.3-RELEASE_wasm.artifactbundle/swift-6.4.3-RELEASE_wasm/wasm32-unknown-wasip1/swift.xctoolchain/usr/lib/swift_static",
+                "toolsetPaths" : [
+                  "/Users/ruben/Library/org.swift.swiftpm/swift-sdks/swift-6.4.3-RELEASE_wasm.artifactbundle/swift-6.4.3-RELEASE_wasm/wasm32-unknown-wasip1/toolset.json"
+                ]
+              }
+            }
+          },
+          "triple" : "wasm32-unknown-wasip1"
+        }
+      },
+      "disableOnlyActiveArch" : false,
+      "hostTargetedPlatform" : null,
+      "supportedArchitectures" : [
+
+      ],
+      "targetArchitecture" : "wasm32"
+    },
+    "arenaInfo" : {
+      "buildIntermediatesPath" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex",
+      "buildProductsPath" : "/Users/ruben/Documents/plant-care-core/.build/out/Products",
+      "derivedDataPath" : "/Users/ruben/Documents/plant-care-core/.build/out",
+      "indexDataStoreFolderPath" : "/Users/ruben/Documents/plant-care-core/.build/out",
+      "indexEnableDataStore" : false,
+      "indexPCHPath" : "/Users/ruben/Documents/plant-care-core/.build/out",
+      "pchPath" : "/Users/ruben/Documents/plant-care-core/.build/out/PCH"
+    },
+    "configurationName" : "Release",
+    "overrides" : {
+      "synthesized" : {
+        "table" : {
+          "ADD_TOOLCHAIN_CONCURRENCY_BACK_DEPLOY_RPATH" : "YES",
+          "ADD_TOOLCHAIN_SPAN_BACK_DEPLOY_RPATH" : "YES",
+          "CLANG_COVERAGE_MAPPING" : "NO",
+          "COLOR_DIAGNOSTICS" : "YES",
+          "DEAD_CODE_STRIPPING" : "YES",
+          "LM_SKIP_METADATA_EXTRACTION" : "YES",
+          "ONLY_ACTIVE_ARCH" : "YES",
+          "OTHER_CFLAGS" : "$(inherited)",
+          "OTHER_CFLAGS[__destination_platform=YES]" : "$(inherited)",
+          "OTHER_CPLUSPLUSFLAGS" : "$(inherited)",
+          "OTHER_CPLUSPLUSFLAGS[__destination_platform=YES]" : "$(inherited)",
+          "OTHER_LDFLAGS" : "$(inherited) $(OTHER_LDFLAGS_SWIFTC_LINKER_DRIVER_$(LINKER_DRIVER))",
+          "OTHER_LDFLAGS[__destination_platform=YES]" : "$(inherited)",
+          "OTHER_LDFLAGS_SWIFTC_LINKER_DRIVER_swiftc" : "$(inherited)",
+          "OTHER_LDFLAGS_SWIFTC_LINKER_DRIVER_swiftc[__destination_platform=YES]" : "$(inherited)",
+          "OTHER_SWIFT_FLAGS" : "$(inherited)",
+          "OTHER_SWIFT_FLAGS[__destination_platform=YES]" : "$(inherited)",
+          "STRIP_INSTALLED_PRODUCT" : "NO",
+          "SWIFT_FORCE_STATIC_LINK_STDLIB" : "NO",
+          "TOOLCHAINS" : "org.swift.643202611191a $(inherited)"
+        }
+      }
+    }
+  },
+  "recordBuildBacktraces" : false,
+  "schedulerLaneWidthOverride" : 18,
+  "schemeCommand" : "launch",
+  "showNonLoggedProgress" : true,
+  "useDryRun" : false,
+  "useImplicitDependencies" : false,
+  "useLegacyBuildLocations" : false,
+  "useParallelTargets" : true
+}

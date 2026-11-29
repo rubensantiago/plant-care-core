@@ -1,0 +1,21 @@
+{
+  "" : {
+    "const-values" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/PlantCareCoreWasm-primary.swiftconstvalues",
+    "dependencies" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/PlantCareCoreWasm-primary.d",
+    "diagnostics" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/PlantCareCoreWasm-primary.dia",
+    "emit-module-dependencies" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/PlantCareCoreWasm-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/PlantCareCoreWasm-primary-emit-module.dia",
+    "pch" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/PlantCareCoreWasm-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/PlantCareCoreWasm-primary.swiftdeps"
+  },
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCoreWasm/WasmExports.swift" : {
+    "index-unit-output-path" : "/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/WasmExports.o",
+    "llvm-bc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/WasmExports.bc",
+    "object" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/WasmExports.o"
+  },
+  "/Users/ruben/Documents/plant-care-core/Sources/PlantCareCoreWasm/main.swift" : {
+    "index-unit-output-path" : "/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/main.o",
+    "llvm-bc" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/main.bc",
+    "object" : "/Users/ruben/Documents/plant-care-core/.build/out/Intermediates.noindex/PlantCareCore.build/Release-webassembly-wasm32/PlantCareCoreWasm-p.build/Objects-normal/wasm32/main.o"
+  }
+}
