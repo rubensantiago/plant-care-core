@@ -40,6 +40,7 @@
       getRecommendation();
     } catch (error) {
       status = `Could not load the plant-care engine. ${error.message}`;
+      console.error('Error loading WASM:', error);
     }
   });
 
@@ -63,43 +64,47 @@
     <section class="intro">
       <p class="kicker">Soil moisture check</p>
       <h1>The watering ritual.</h1>
-      <p class="deck">Choose your plant and set the moisture level you feel in the soil.</p>
+      <p>Adjust the soil moisture dial and get recommendations for plant care based on your readings.</p>
     </section>
 
-    <form class="controls" on:submit|preventDefault={getRecommendation}>
-      <label class="field" for="plant">
-        <span>Plant species</span>
-        <span class="select-wrap">
-          <select id="plant" name="plant" bind:value={species}>
-            <option value="snake-plant">Snake plant</option>
-            <option value="pothos">Pothos</option>
-            <option value="ficus">Fiddle-leaf fig</option>
-            <option value="fern">Boston fern</option>
-          </select>
-        </span>
+    <form id="recommendation-form" class="controls" on:submit|preventDefault={getRecommendation}>
+      <label for="species">
+        Species:
+        <span class="reading">{species}</span>
       </label>
-
-      <div class="moisture">
-        <div class="label-row">
-          <label for="moisture">Current soil moisture</label>
-          <output class="reading" for="moisture">{moisture} · {reading}</output>
-        </div>
-        <input
-          id="moisture"
-          name="moisture"
-          type="range"
-          min="0"
-          max="6"
-          bind:value={moisture}
-          aria-valuetext={reading}
-          style="--position: {moisture / 6 * 100}%"
-        />
-        <div class="scale"><span>Bone-dry</span><span>Saturated</span></div>
-      </div>
-
-      <button class="action" type="submit" disabled={!recommend}>Get recommendation</button>
-      <p class="status" role="status">{status}</p>
+      <select id="species" name="species" bind:value={species}>
+        <option value="snake-plant">Snake Plant</option>
+        <option value="pothos">Pothos</option>
+        <option value="ficus">Fiddle‑leaf Fig</option>
+        <option value="fern">Boston Fern</option>
+      </select>
     </form>
+
+    <label for="moisture">
+      Soil Moisture:
+      <span class="reading">{reading}</span>
+    </label>
+
+    <div class="moisture">
+      <div class="label-row">
+        <label for="moisture">Current soil moisture</label>
+        <output class="reading" for="moisture">{moisture} · {reading}</output>
+      </div>
+      <input
+        id="moisture"
+        name="moisture"
+        type="range"
+        min="0"
+        max="6"
+        bind:value={moisture}
+        aria-valuetext={reading}
+        style="--position: {moisture / 6 * 100}%"
+      />
+      <div class="scale"><span>Bone-dry</span><span>Saturated</span></div>
+    </div>
+
+    <button class="action" type="submit" form="recommendation-form" disabled={!recommend}>Get recommendation</button>
+    <p class="status" role="status">{status}</p>
   </div>
 
   <section class="result" aria-labelledby="result-label">
@@ -128,3 +133,9 @@
     </div>
   </section>
 </main>
+
+<style>
+  .status {
+    color: red;
+  }
+</style>

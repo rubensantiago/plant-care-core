@@ -58,6 +58,57 @@ public enum EventType: String, Codable {
     }
 }
 
+/// Enhanced watering details for better history tracking
+public struct WateringDetails: Codable, Hashable {
+    public let amountML: Double?
+    public let wateringMethod: WateringMethod?
+    public let waterQuality: WaterQuality?
+    
+    public init(
+        amountML: Double? = nil,
+        wateringMethod: WateringMethod? = nil,
+        waterQuality: WaterQuality? = nil
+    ) {
+        self.amountML = amountML
+        self.wateringMethod = wateringMethod
+        self.waterQuality = waterQuality
+    }
+}
+
+/// Watering method options for better history tracking
+public enum WateringMethod: String, Codable {
+    case topWatering = "top-watering"
+    case bottomWatering = "bottom-watering" 
+    case misting = "misting"
+    case soaking = "soaking"
+    
+    var description: String {
+        switch self {
+        case .topWatering: return "Top watering (from top of soil)"
+        case .bottomWatering: return "Bottom watering (from tray)"
+        case .misting: return "Misting (spraying leaves)"
+        case .soaking: return "Soaking (entire pot in water)"
+        }
+    }
+}
+
+/// Water quality options for better history tracking
+public enum WaterQuality: String, Codable {
+    case tapWater = "tap-water"
+    case distilledWater = "distilled-water"
+    case rainwater = "rainwater"
+    case filteredWater = "filtered-water"
+    
+    var description: String {
+        switch self {
+        case .tapWater: return "Tap water"
+        case .distilledWater: return "Distilled water"
+        case .rainwater: return "Rainwater"
+        case .filteredWater: return "Filtered water"
+        }
+    }
+}
+
 /// Environmental conditions during care event
 public struct EnvironmentalConditions: Codable, Hashable {
     public let lightLevel: LightRequirement?

@@ -2,8 +2,9 @@
   "name": "plant-care-svelte",
   "version": "0.1.0",
   "scripts": {
-    "dev": "bash -c 'cd ../../plant-care-core && bash build-wasm.sh && cd ./svelte-app && vite'",
-    "build": "vite build"
+    "dev": "bash ../build-wasm.sh && vite --config vite.config.mjs",
+    "build": "bash ../build-wasm.sh && vite build --config vite.config.mjs",
+    "build:wasm": "bash ../build-wasm.sh"
   },
   "dependencies": {
     "svelte": "^4.2.0"

@@ -9,6 +9,7 @@ This library provides core functionality for:
 - **Soil moisture modeling** - Manual assessment levels (no sensors needed)
 - **Smart watering algorithm** - Calculates when plants need water based on species and history
 - **Learning system** - Adjusts recommendations based on your actual care patterns
+- **Watering history tracking** - Records and analyzes watering events for better plant care insights
 
 ## Architecture
 
